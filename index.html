@@ -28,8 +28,15 @@
 
 <!-- Section 1: Hero Welcome -->
 <header class="h-screen relative flex items-center justify-center text-white overflow-hidden">
-  <video autoplay loop muted playsinline class="absolute top-0 left-0 w-full h-full object-cover z-[-1]">
+  <video id="birthdayVideo" autoplay loop muted playsinline class="absolute top-0 left-0 w-full h-full object-cover z-[-1]">
     <source src="img/sa.mp4" type="video/mp4">
+</video>
+
+<button
+    onclick="const v = document.getElementById('birthdayVideo'); v.muted = false; v.volume = 1; v.play(); this.innerText = '♪ Playing with love ❤️'; this.disabled = true;"
+    class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full bg-pink-600 text-white font-bold shadow-lg cursor-pointer">
+    ❤️ Play with sound
+</button>
     Your browser does not support the video tag.
   </video>
 
@@ -53,7 +60,7 @@
       <p>Heyy Neha❤️,</p>
       <p>Wishing you a very very Happy Birthday! You didn’t just walk into my life, you completely transformed it with your love & care. There is a quiet magic in the way you love - it’s in your gentle heart, your infectious laugh, and how effortlessly you make everywhere feel like home.
 Even on the days when life feels heavy, just knowing I get to do it all with you by my side makes everything lighter. There isn’t a word in the dictionary to describe how special you are to me. If I could give you one thing today, it would be the ability to see yourself through my eyes, so you’d finally realize how breathtaking, awesome, and lovely you are. Thank you for your warmth, your laugh, and for being the best part of my day. </p>
-      <p>May God bless you with endless happiness, good health, and all the success your heart desires.joy & bliss. No matter where life takes us, I promise to always be right here cheering you on, annoying you just a little, and loving you a whole lot.
+      <p>May God bless you with endless happiness, good health, and all the success your heart desires. No matter where life takes us, I promise to always be right here cheering you on, annoying you just a little, and loving you a whole lot.
 Here’s to more adventures, late-night talks, and making a million more memories together.
 Happy Birthday, Babu, I hope today is as wonderful as you are💖.</p>
       <p class="text-right mt-8">
