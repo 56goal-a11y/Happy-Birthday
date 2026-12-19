@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', function() {
 
     // --- Live Age Counter ---
-    const birthDate = new Date('2006-08-14T00:00:00');
+    const birthDate = new Date('2002-01-11T00:00:00');
     const countdownElement = document.getElementById('countdown');
 
     function updateAge() {
