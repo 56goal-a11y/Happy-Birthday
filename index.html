@@ -249,17 +249,61 @@
 <!-- Canvas for the falling cherry blossoms -->
 <canvas id="sakura-canvas"></canvas>
 
-<!-- Section 1: Hero Welcome -->
-<header class="h-screen relative flex items-center justify-center text-white overflow-hidden">
-  <video id="birthdayVideo" autoplay loop muted playsinline class="absolute top-0 left-0 w-full h-full object-cover z-[-1]">
+
+<!-- Background Video -->
+<video
+    id="birthdayVideo"
+    autoplay
+    loop
+    muted
+    playsinline
+    class="absolute top-0 left-0 w-full h-full object-cover z-[-1]"
+>
     <source src="img/sa.mp4" type="video/mp4">
 </video>
 
+<!-- Video Sound Toggle -->
 <button
-    onclick="const v = document.getElementById('birthdayVideo'); v.muted = false; v.volume = 1; v.play(); this.innerText = '♪ Playing with love ❤️'; this.disabled = true;"
-    class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full bg-pink-600 text-white font-bold shadow-lg cursor-pointer">
-    ❤️ Play with sound
+    id="videoSoundToggle"
+    type="button"
+    class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full bg-pink-600 text-white font-bold shadow-lg cursor-pointer transition-all duration-300 hover:bg-pink-700"
+>
+    🔇 Sound OFF
 </button>
+
+<script>
+(function () {
+    const video = document.getElementById('birthdayVideo');
+    const button = document.getElementById('videoSoundToggle');
+
+    if (!video || !button || button.dataset.initialized) return;
+    button.dataset.initialized = 'true';
+
+    function updateSoundButton() {
+        if (video.muted) {
+            button.innerHTML = '🔇 Sound OFF';
+            button.setAttribute('aria-label', 'Turn video sound on');
+        } else {
+            button.innerHTML = '🔊 Sound ON ❤️';
+            button.setAttribute('aria-label', 'Turn video sound off');
+        }
+    }
+
+    button.addEventListener('click', function () {
+        video.muted = !video.muted;
+
+        if (!video.muted) {
+            video.volume = 1;
+            video.play().catch(function () {});
+        }
+
+        updateSoundButton();
+    });
+
+    updateSoundButton();
+})();
+</script>
+
  
   </video>
 
