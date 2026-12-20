@@ -275,19 +275,173 @@
 <!-- Main Content -->
 <main class="container mx-auto p-6 md:p-12">
 
-  <!-- Section 2: A Letter For My Kuchupuchu -->
-  <section class="my-16 md:my-24 max-w-3xl mx-auto text-center" data-aos="fade-up">
-    <h2 class="text-4xl md:text-5xl font-anime text-sakura mb-8 drop-shadow-sm">A Special Message For My Kuchupuchu 💌</h2>
-    <div class="text-left text-lg leading-relaxed space-y-4 bg-white p-8 rounded-lg shadow-lg">
-      <!-- TODO: Write your personal letter here -->
-      <p>Heyy Neha❤️,</p>
-      <p>Wishing you a very very Happy Birthday! You didn’t just walk into my life, you completely transformed it with your love & care. Even on the days when life feels heavy, just knowing I get to do it all with you by my side makes everything lighter. There isn’t a word in the dictionary to describe how special you are to me. If I could give you one thing today, it would be the ability to see yourself through my eyes, so you’d finally realize how breathtaking, awesome, and lovely you are. Thank you for your warmth, your laugh, and for being the best part of my day. </p>
-      <p>May God bless you with endless happiness, good health, and all the success your heart desires. No matter where life takes us, I promise to always be right here cheering you on, annoying you just a little, and loving you a whole lot.
-Here’s to more adventures, late-night talks, and making a million more memories together.
-Happy Birthday, Babu, I hope your day is as wonderful as you are 💖.</p>
-      <p class="text-right mt-8">
-        -Forever Yours,<br>
-         Sankha
+  
+<!-- Section 2: Interactive Letter Envelope -->
+<section class="my-16 md:my-24 max-w-3xl mx-auto text-center px-4" data-aos="fade-up">
+
+  <h2 class="text-4xl md:text-5xl font-anime text-sakura mb-4 drop-shadow-sm">
+    A Special Message For My Kuchupuchu 💌
+  </h2>
+
+  <p class="text-gray-600 mb-10 text-lg" id="envelopeHint">
+    A little something for you, Babu. Tap the envelope ♡
+  </p>
+
+  <div class="flex flex-col items-center">
+
+    <!-- Envelope -->
+    <button
+      id="envelopeButton"
+      type="button"
+      aria-label="Open your birthday letter"
+      aria-expanded="false"
+      class="relative w-72 sm:w-96 h-56 sm:h-64 cursor-pointer focus:outline-none"
+      style="perspective: 1000px;"
+    >
+
+      <!-- Letter inside the envelope -->
+      <div
+        id="letterPaper"
+        class="absolute left-3 right-3 top-3 bg-white rounded-lg shadow-xl p-5 sm:p-7 text-pink-700 transition-all duration-1000 ease-in-out"
+        style="height: 210px; z-index: 1; transform: translateY(0); overflow: hidden;"
+      >
+        <div class="text-3xl mb-2">💗</div>
+        <p class="font-anime text-xl">For my favourite person...</p>
+        <p class="text-sm text-pink-400 mt-3">A letter written with all my love ♡</p>
+      </div>
+
+      <!-- Envelope body -->
+      <div
+        class="absolute inset-0 rounded-b-xl"
+        style="background: linear-gradient(145deg, #f9a8d4, #f472b6); z-index: 2;"
+      ></div>
+
+      <!-- Envelope diagonal folds -->
+      <div
+        class="absolute inset-0"
+        style="z-index: 3; background: linear-gradient(35deg, transparent 49.5%, #fbcfe8 50%, transparent 50.5%), linear-gradient(-35deg, transparent 49.5%, #fbcfe8 50%, transparent 50.5%);"
+      ></div>
+
+      <!-- Envelope flap -->
+      <div
+        id="envelopeFlap"
+        class="absolute top-0 left-0 w-full"
+        style="
+          height: 55%;
+          background: #ec4899;
+          clip-path: polygon(0 0, 100% 0, 50% 100%);
+          transform-origin: top center;
+          transition: transform 0.8s ease-in-out;
+          z-index: 5;
+        "
+      ></div>
+
+      <!-- Heart seal -->
+      <div
+        id="envelopeHeart"
+        class="absolute left-1/2 top-1/2 text-4xl"
+        style="transform: translate(-50%, -50%); z-index: 6; transition: opacity 0.4s;"
+      >
+        💌
+      </div>
+
+    </button>
+
+    <p class="text-pink-500 font-semibold mt-6 animate-pulse" id="envelopeCaption">
+      Open me, Babu ♡
+    </p>
+
+    <!-- Actual letter -->
+    <div
+      id="birthdayLetter"
+      class="hidden w-full mt-8 bg-white rounded-2xl shadow-xl p-6 sm:p-10 text-left border border-pink-100"
+      style="animation: letterAppear 1s ease forwards;"
+    >
+      <div class="text-center text-3xl mb-5">💕</div>
+
+      <div class="text-gray-700 text-base sm:text-lg leading-relaxed space-y-5">
+        <p>Heyy Neha❤️,</p>
+
+        <p>
+          Wishing you a very very Happy Birthday! You didn’t just walk into my life, you completely transformed it with your love & care. Even on the days when life feels heavy, just knowing I get to do it all with you by my side makes everything lighter. There isn’t a word in the dictionary to describe how special you are to me. If I could give you one thing today, it would be the ability to see yourself through my eyes, so you’d finally realize how breathtaking, awesome, and lovely you are. Thank you for your warmth, your laugh, and for being the best part of my day.
+        </p>
+
+        <p>
+          May God bless you with endless happiness, good health, and all the success your heart desires. No matter where life takes us, I promise to always be right here cheering you on, annoying you just a little, and loving you a whole lot.
+          Here’s to more adventures, late-night talks, and making a million more memories together.
+          Happy Birthday, Babu, I hope your day is as wonderful as you are 💖.
+        </p>
+
+        <p class="text-right mt-8">
+          -Forever Yours,<br>
+          <span class="font-semibold text-pink-600">Sankha ❤️</span>
+        </p>
+      </div>
+
+      <div class="text-center text-2xl mt-8">🌷 💗 🌷</div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  @keyframes letterAppear {
+    from {
+      opacity: 0;
+      transform: translateY(25px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  #envelopeButton.open #envelopeFlap {
+    transform: rotateX(180deg);
+    z-index: 0;
+  }
+
+  #envelopeButton.open #letterPaper {
+    transform: translateY(-115px);
+    z-index: 4;
+  }
+
+  #envelopeButton.open #envelopeHeart {
+    opacity: 0;
+  }
+</style>
+
+<script>
+  const envelopeButton = document.getElementById('envelopeButton');
+  const birthdayLetter = document.getElementById('birthdayLetter');
+  const envelopeHint = document.getElementById('envelopeHint');
+  const envelopeCaption = document.getElementById('envelopeCaption');
+
+  envelopeButton.addEventListener('click', function () {
+    const isOpen = envelopeButton.classList.toggle('open');
+
+    envelopeButton.setAttribute('aria-expanded', isOpen);
+
+    if (isOpen) {
+      envelopeHint.textContent = "A letter, straight from my heart ❤️";
+      envelopeCaption.textContent = "With all my love, Babu ♡";
+
+      setTimeout(() => {
+        birthdayLetter.classList.remove('hidden');
+        birthdayLetter.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center'
+        });
+      }, 850);
+
+    } else {
+      birthdayLetter.classList.add('hidden');
+      envelopeHint.textContent = "A little something for you, Babu. Tap the envelope ♡";
+      envelopeCaption.textContent = "Open me, Babu ♡";
+    }
+  });
+</script>
+
       </p>
     </div>
   </section>
