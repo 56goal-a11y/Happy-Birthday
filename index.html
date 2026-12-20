@@ -447,7 +447,7 @@
   </section>
 
 <!-- Section 3: 16 Things I Love About You -->
-<section id="things-i-love" class="love-section my-20 md:my-28">
+<section id="things-i-love" class="love-section font-anime my-20 md:my-28">
 
   <div class="love-heading">
     <span class="love-eyebrow">A LITTLE COLLECTION OF LOVE</span>
@@ -977,6 +977,22 @@
       font-size: 19px;
     }
   }
+  /* Make all text use the original site's Sakura font */
+#things-i-love,
+#things-i-love * {
+  font-family: inherit !important;
+}
+
+/* Reverse-side text one point smaller */
+#things-i-love .note-back {
+  font-size: 11px;
+}
+
+@media (max-width: 480px) {
+  #things-i-love .note-back {
+    font-size: 8px;
+  }
+}
 </style>
 
 <script>
