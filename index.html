@@ -22,6 +22,229 @@
   <!-- IMPORTANT: Replace with a real image link after you upload it -->
   <meta property="og:image" content="https://i.ibb.co/4ZXd0m4b/A-Little-Surprise-For-My-Kuchupuchu-600x600.jpg">
 </head>
+  
+<!-- SPECIAL BIRTHDAY LOCK SCREEN -->
+<style>
+  #passcodeScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 22px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 20% 20%, #713653 0%, transparent 35%),
+      radial-gradient(circle at 85% 80%, #572746 0%, transparent 38%),
+      linear-gradient(145deg, #170f20, #30172b 55%, #1d1224);
+    font-family: Georgia, serif;
+    color: #fff4f8;
+    transition: opacity .8s ease, visibility .8s ease;
+  }
+
+  #passcodeScreen.unlocked {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .lock-heart {
+    position: absolute;
+    color: rgba(255, 190, 218, .15);
+    font-size: 30px;
+    animation: floatHeart 7s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes floatHeart {
+    0%, 100% { transform: translateY(0) rotate(-10deg); }
+    50% { transform: translateY(-25px) rotate(12deg); }
+  }
+
+  .heart-one { top: 12%; left: 12%; }
+  .heart-two { top: 23%; right: 12%; animation-delay: 2s; }
+  .heart-three { bottom: 14%; left: 17%; animation-delay: 3s; }
+  .heart-four { bottom: 22%; right: 15%; animation-delay: 1s; }
+
+  .birthday-lock-card {
+    width: 100%;
+    max-width: 390px;
+    box-sizing: border-box;
+    padding: 38px 25px;
+    text-align: center;
+    border: 1px solid rgba(255, 207, 226, .3);
+    border-radius: 25px;
+    background: rgba(255, 255, 255, .075);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .3);
+    backdrop-filter: blur(14px);
+    position: relative;
+    z-index: 2;
+  }
+
+  .lock-eyebrow {
+    font: 11px Arial, sans-serif;
+    letter-spacing: 3px;
+    color: #eab4ce;
+    margin-bottom: 24px;
+  }
+
+  .lock-title {
+    font-size: 34px;
+    font-weight: normal;
+    margin: 0 0 12px;
+    line-height: 1.2;
+  }
+
+  .lock-message {
+    font: 14px/1.8 Arial, sans-serif;
+    color: #e8cbd9;
+    margin: 0 auto 22px;
+    max-width: 280px;
+  }
+
+  .lock-icon {
+    font-size: 37px;
+    margin: 10px 0 17px;
+  }
+
+  .lock-subtitle {
+    font-size: 19px;
+    margin-bottom: 10px;
+  }
+
+  #birthdayPasscode {
+    display: block;
+    box-sizing: border-box;
+    width: 210px;
+    max-width: 100%;
+    margin: 22px auto 17px;
+    padding: 13px 10px;
+    border: 1px solid #d99ab9;
+    border-radius: 12px;
+    outline: none;
+    background: rgba(255,255,255,.95);
+    color: #421d35;
+    font: bold 24px Arial, sans-serif;
+    letter-spacing: 10px;
+    text-align: center;
+  }
+
+  #birthdayPasscode:focus {
+    border-color: #ffb6d4;
+    box-shadow: 0 0 15px rgba(255, 160, 200, .3);
+  }
+
+  #unlockButton {
+    border: 0;
+    border-radius: 30px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #e879a9, #bd477e);
+    color: white;
+    font: bold 14px Arial, sans-serif;
+    cursor: pointer;
+    box-shadow: 0 7px 20px rgba(190, 65, 125, .3);
+    transition: transform .2s;
+  }
+
+  #unlockButton:active {
+    transform: scale(.96);
+  }
+
+  #passcodeError {
+    min-height: 20px;
+    margin: 15px 0 0;
+    font: 12px Arial, sans-serif;
+    color: #ffc1d8;
+  }
+
+  .lock-footer {
+    font: italic 12px Arial, sans-serif;
+    color: #d9a9c0;
+    margin-top: 24px;
+  }
+</style>
+
+<div id="passcodeScreen">
+  <span class="lock-heart heart-one">♡</span>
+  <span class="lock-heart heart-two">♥</span>
+  <span class="lock-heart heart-three">♡</span>
+  <span class="lock-heart heart-four">♥</span>
+
+  <div class="birthday-lock-card">
+    <div class="lock-eyebrow">A LITTLE SOMETHING FOR YOU</div>
+
+    <h1 class="lock-title">Hey, Neha ♡</h1>
+
+    <p class="lock-message">
+      I've made something special for you.
+      But first, a little secret...
+    </p>
+
+    <div class="lock-icon">🔐</div>
+
+    <div class="lock-subtitle">
+      Only you can unlock this.
+    </div>
+
+    <p class="lock-message">
+      Enter our six-digit secret code.
+    </p>
+
+    <input
+      id="birthdayPasscode"
+      type="password"
+      inputmode="numeric"
+      maxlength="6"
+      pattern="[0-9]{6}"
+      placeholder="••••••"
+      autocomplete="off"
+      aria-label="Six digit passcode"
+    >
+
+    <button id="unlockButton" onclick="checkBirthdayPasscode()">
+      Unlock my surprise ♡
+    </button>
+
+    <p id="passcodeError" aria-live="polite"></p>
+
+    <div class="lock-footer">
+      Made with love, just for you, Babu ❤️
+    </div>
+  </div>
+</div>
+
+<script>
+  // SET YOUR OWN SIX-DIGIT PASSCODE HERE
+  const correctPasscode = "230325";
+
+  function checkBirthdayPasscode() {
+    const input = document.getElementById("birthdayPasscode");
+    const error = document.getElementById("passcodeError");
+
+    if (!/^\d{6}$/.test(input.value)) {
+      error.textContent = "Please enter all six digits ❤️";
+      return;
+    }
+
+    if (input.value === correctPasscode) {
+      document.getElementById("passcodeScreen")
+        .classList.add("unlocked");
+    } else {
+      error.textContent = "Not quite, sweetheart. Try again ♡";
+      input.value = "";
+      input.focus();
+    }
+  }
+
+  document.getElementById("birthdayPasscode")
+    .addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        checkBirthdayPasscode();
+      }
+    });
+</script>
+
 <body>
 <!-- Canvas for the falling cherry blossoms -->
 <canvas id="sakura-canvas"></canvas>
