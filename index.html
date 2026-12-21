@@ -249,72 +249,488 @@
 <!-- Canvas for the falling cherry blossoms -->
 <canvas id="sakura-canvas"></canvas>
 
-<!-- Section 1: Hero Welcome -->
+
+<!-- SECTION 1: HERO WELCOME -->
 <header class="relative w-full h-screen min-h-screen flex items-center justify-center text-white overflow-hidden">
-<!-- Background Video -->
-<video
-    id="birthdayVideo"
-    autoplay
-    loop
-    muted
-    playsinline
-    class="absolute top-0 left-0 w-full h-full object-cover z-[-1]"
->
-    <source src="img/sa.mp4" type="video/mp4">
-</video>
 
-<!-- Video Sound Toggle -->
-<button
-    id="videoSoundToggle"
-    type="button"
-    class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full bg-pink-600 text-white font-bold shadow-lg cursor-pointer transition-all duration-300 hover:bg-pink-700"
->
-    🔇 Sound OFF
-</button>
+    <!-- Background Video -->
+    <video
+        id="birthdayVideo"
+        autoplay
+        loop
+        muted
+        playsinline
+        class="absolute top-0 left-0 w-full h-full object-cover z-[-1]"
+    >
+        <source src="img/sa.mp4" type="video/mp4">
+    </video>
 
-<script>
-(function () {
-    const video = document.getElementById('birthdayVideo');
-    const button = document.getElementById('videoSoundToggle');
+    <!-- Video Sound Toggle: hidden until birthday celebration -->
+    <button
+        id="videoSoundToggle"
+        type="button"
+        hidden
+        class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full bg-pink-600 text-white font-bold shadow-lg cursor-pointer transition-all duration-300 hover:bg-pink-700"
+    >
+        🔇 Sound OFF
+    </button>
 
-    if (!video || !button || button.dataset.initialized) return;
-    button.dataset.initialized = 'true';
+    <!-- Video sound functionality -->
+    <script>
+    (function () {
+        const video = document.getElementById('birthdayVideo');
+        const button = document.getElementById('videoSoundToggle');
 
-    function updateSoundButton() {
-        if (video.muted) {
-            button.innerHTML = '🔇 Sound OFF';
-            button.setAttribute('aria-label', 'Turn video sound on');
-        } else {
-            button.innerHTML = '🔊 Sound ON ❤️';
-            button.setAttribute('aria-label', 'Turn video sound off');
+        if (!video || !button || button.dataset.initialized) return;
+        button.dataset.initialized = 'true';
+
+        function updateSoundButton() {
+            if (video.muted) {
+                button.innerHTML = '🔇 Sound OFF';
+                button.setAttribute('aria-label', 'Turn video sound on');
+            } else {
+                button.innerHTML = '🔊 Sound ON ❤️';
+                button.setAttribute('aria-label', 'Turn video sound off');
+            }
         }
-    }
 
-    button.addEventListener('click', function () {
-        video.muted = !video.muted;
+        button.addEventListener('click', function () {
+            video.muted = !video.muted;
 
-        if (!video.muted) {
-            video.volume = 1;
-            video.play().catch(function () {});
-        }
+            if (!video.muted) {
+                video.volume = 1;
+                video.play().catch(function () {});
+            }
+
+            updateSoundButton();
+        });
 
         updateSoundButton();
-    });
+    })();
+    </script>
 
-    updateSoundButton();
-})();
-</script>
-<div class="absolute inset-0 bg-black bg-opacity-40"></div>
+    <!-- Dark overlay for the video -->
+    <div class="absolute inset-0 bg-black bg-opacity-40"></div>
 
-<div class="absolute inset-0 flex items-center justify-center text-center z-10 p-4 text-white"
-     data-aos="fade-in" data-aos-duration="1500">
-  <div>
-    <h1 class="text-5xl md:text-7xl font-anime drop-shadow-lg">Happy Birthday, Neha ❤️!</h1>
-    <p class="mt-4 text-xl font-semibold">Celebrating another beautiful year of you, your laugh, your kindness, and all the moments with you that feel magical.</p>
-    <div id="countdown" class="mt-6 text-2xl font-semibold tracking-widest leading-relaxed"></div>
-  </div>
-</div>
+    <!-- Birthday message: hidden until countdown finishes -->
+    <div
+        id="birthdayHeroMessage"
+        hidden
+        class="absolute inset-0 flex items-center justify-center text-center z-10 p-5 text-white"
+    >
+        <div class="birthday-hero-content max-w-5xl mx-auto">
+
+            <h1 class="birthday-hero-title text-5xl md:text-8xl font-anime drop-shadow-lg">
+                HAPPY BIRTHDAY, NEHA! ❤️
+            </h1>
+
+            <p class="birthday-hero-subtitle mt-6 text-lg md:text-2xl font-semibold leading-relaxed">
+                Celebrating another beautiful year of you, your laugh, your kindness,
+                and all the moments with you that feel magical.
+            </p>
+
+        </div>
+    </div>
+
 </header>
+<!-- END SECTION 1 -->
+
+<!-- SEPARATE BIRTHDAY COUNTDOWN SCREEN -->
+<section id="countdown-screen">
+
+    <!-- Floating hearts and flowers -->
+    <div class="countdown-decorations" aria-hidden="true">
+        <span style="--x:5%;--delay:0s;--duration:12s">♡</span>
+        <span style="--x:15%;--delay:2s;--duration:15s">🌸</span>
+        <span style="--x:27%;--delay:4s;--duration:13s">♥</span>
+        <span style="--x:39%;--delay:1s;--duration:16s">🌷</span>
+        <span style="--x:52%;--delay:3s;--duration:12s">♡</span>
+        <span style="--x:64%;--delay:5s;--duration:14s">🌸</span>
+        <span style="--x:77%;--delay:2s;--duration:15s">♥</span>
+        <span style="--x:89%;--delay:4s;--duration:13s">🌷</span>
+        <span style="--x:95%;--delay:1s;--duration:17s">♡</span>
+    </div>
+
+    <!-- Countdown content -->
+    <div class="countdown-content" id="countdownContent">
+
+        <div class="countdown-flower">🌸</div>
+
+        <p class="countdown-eyebrow">
+            A LITTLE SURPRISE IS WAITING...
+        </p>
+
+        <h1 class="countdown-heading font-anime">
+            Something Beautiful Is Almost Here ♡
+        </h1>
+
+        <p class="countdown-message">
+            Every second brings us closer to a day as special as you.
+            Until then, let's count every little moment.
+        </p>
+
+        <div id="countdown" class="countdown-grid">
+
+            <div class="countdown-box">
+                <span id="cd-days">00</span>
+                <small>DAYS</small>
+            </div>
+
+            <div class="countdown-box">
+                <span id="cd-hours">00</span>
+                <small>HOURS</small>
+            </div>
+
+            <div class="countdown-box">
+                <span id="cd-minutes">00</span>
+                <small>MINUTES</small>
+            </div>
+
+            <div class="countdown-box">
+                <span id="cd-seconds">00</span>
+                <small>SECONDS</small>
+            </div>
+
+        </div>
+
+        <p class="countdown-bottom font-anime">
+            Counting down to your special day ♡
+        </p>
+
+        <div class="countdown-little-hearts">♡ ♥ ♡</div>
+
+    </div>
+
+    <!-- Celebration effects are created here by JavaScript -->
+    <div id="celebration-layer" aria-hidden="true"></div>
+
+</section>
+
+<style>
+
+/* COUNTDOWN PAGE */
+#countdown-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(255,255,255,0.8), transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(255,190,196,0.4), transparent 35%),
+        linear-gradient(135deg, #f8eadb 0%, #f3d9ca 45%, #f8e9dc 100%);
+    transition: opacity 1.5s ease, visibility 1.5s ease;
+}
+
+#countdown-screen.leaving {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.countdown-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+#countdown-screen.celebrating .countdown-content {
+    opacity: 0;
+    transform: scale(0.85);
+    pointer-events: none;
+}
+
+.countdown-flower {
+    font-size: 48px;
+    margin-bottom: 15px;
+    animation: flowerSway 3s ease-in-out infinite;
+}
+
+.countdown-eyebrow {
+    color: #b34a70;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.countdown-heading {
+    color: #a92d62;
+    font-size: clamp(32px, 5vw, 58px);
+    line-height: 1.25;
+    text-shadow: 0 3px 12px rgba(169,45,98,0.12);
+}
+
+.countdown-message {
+    max-width: 570px;
+    margin: 20px auto 35px;
+    color: #86516a;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.countdown-box {
+    padding: 22px 10px;
+    border: 1px solid rgba(180,75,112,0.2);
+    border-radius: 20px;
+    background: rgba(255,255,255,0.55);
+    box-shadow: 0 10px 30px rgba(143,68,91,0.09);
+    backdrop-filter: blur(8px);
+}
+
+.countdown-box span {
+    display: block;
+    color: #ad3268;
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-box small {
+    display: block;
+    margin-top: 7px;
+    color: #98536c;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.countdown-bottom {
+    color: #ad3268;
+    font-size: 22px;
+    margin-top: 35px;
+}
+
+.countdown-little-hearts {
+    color: #d65d8b;
+    font-size: 23px;
+    letter-spacing: 12px;
+    margin-top: 15px;
+}
+
+/* FLOATING DECORATIONS */
+.countdown-decorations {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.countdown-decorations span {
+    position: absolute;
+    left: var(--x);
+    bottom: -70px;
+    color: #d65d8b;
+    font-size: 30px;
+    opacity: 0;
+    animation: countdownFloat var(--duration) linear infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes countdownFloat {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 0.55; }
+    85% { opacity: 0.55; }
+    100% {
+        transform: translateY(-115vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+@keyframes flowerSway {
+    0%,100% { transform: rotate(-8deg) scale(1); }
+    50% { transform: rotate(8deg) scale(1.1); }
+}
+
+/* CELEBRATION LAYER */
+#celebration-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* FIREWORKS */
+.firework-burst {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+}
+
+.firework-particle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--particle-color);
+    box-shadow: 0 0 10px var(--particle-color);
+    animation: fireworkBurst 1.5s ease-out forwards;
+}
+
+@keyframes fireworkBurst {
+    0% {
+        transform: translate(0,0) scale(0.2);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx),var(--ty)) scale(1);
+        opacity: 0;
+    }
+}
+
+/* BALLOONS */
+.celebration-balloon {
+    position: absolute;
+    bottom: -150px;
+    width: 55px;
+    height: 70px;
+    border-radius: 50% 50% 45% 45%;
+    background: var(--balloon-color);
+    box-shadow: inset -8px -8px 15px rgba(0,0,0,0.1);
+    animation: balloonRise var(--rise-duration) linear forwards;
+}
+
+.celebration-balloon::before {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 22px;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 9px solid var(--balloon-color);
+}
+
+.celebration-balloon::after {
+    content: "";
+    position: absolute;
+    top: 77px;
+    left: 27px;
+    height: 85px;
+    border-left: 1px solid rgba(120,70,90,0.4);
+}
+
+@keyframes balloonRise {
+    0% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-60vh) rotate(8deg); }
+    100% { transform: translateY(-130vh) rotate(-8deg); }
+}
+
+/* CONFETTI */
+.celebration-confetti {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 15px;
+    background: var(--confetti-color);
+    animation: confettiFall var(--fall-duration) linear forwards;
+}
+
+@keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(800deg); opacity: 0; }
+}
+
+/* FINAL BIRTHDAY MESSAGE */
+#birthdayHeroMessage[hidden] {
+    display: none !important;
+}
+
+#birthdayHeroMessage.show {
+    display: flex;
+}
+
+.birthday-hero-content {
+    animation: birthdayEntrance 1.5s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.birthday-hero-title {
+    color: #fff4fa;
+    text-shadow:
+        0 0 12px rgba(255,130,190,0.9),
+        0 0 30px rgba(255,70,150,0.6),
+        0 5px 15px rgba(0,0,0,0.5);
+    animation: birthdayGlow 2.5s ease-in-out infinite alternate;
+}
+
+.birthday-hero-subtitle {
+    color: #fff;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.8);
+    animation: subtitleEntrance 1.5s ease 0.7s both;
+}
+
+@keyframes birthdayEntrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.35) translateY(40px);
+    }
+    70% { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes birthdayGlow {
+    from { text-shadow: 0 0 12px #ff91c5, 0 0 25px #f15a9a, 0 5px 15px #000; }
+    to { text-shadow: 0 0 25px #ffd2e7, 0 0 55px #ff62a9, 0 5px 15px #000; }
+}
+
+@keyframes subtitleEntrance {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    #countdown-screen { padding: 18px; }
+
+    .countdown-grid { gap: 7px; }
+
+    .countdown-box {
+        padding: 18px 4px;
+        border-radius: 14px;
+    }
+
+    .countdown-box small {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .countdown-message {
+        font-size: 14px;
+        margin: 18px auto 25px;
+    }
+
+    .countdown-bottom { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .countdown-decorations span,
+    .countdown-flower {
+        animation-duration: 30s;
+    }
+}
+
+</style>
+<!-- END COUNTDOWN SCREEN -->
+
 
 <!-- Main Content -->
 <main class="container mx-auto p-6 md:p-12">
