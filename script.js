@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // The +05:30 means Indian Standard Time.
 //
 // Example below: 22 December 2026, 12:00 PM IST.
-const birthdayTarget = "2026-12-21T22:05:00+05:30";
+const birthdayTarget = "2026-12-21T22:24:00+05:30";
 
 const targetTime = new Date(birthdayTarget).getTime();
 
