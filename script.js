@@ -16,53 +16,12 @@ const birthdayHeroMessage = document.getElementById("birthdayHeroMessage");
 const soundButton = document.getElementById("videoSoundToggle");
 
 let celebrationStarted = false;
-let syncedTime = null;
-let syncPerformanceTime = null;
 
-// Keep video paused until the countdown finishes.
-if (birthdayVideo) birthdayVideo.pause();
-
-// Get independent current time from the internet.
-async function syncOnlineTime() {
-    try {
-        const response = await fetch(
-            "https://worldtimeapi.org/api/timezone/Etc/UTC",
-            { cache: "no-store" }
-        );
-
-        if (!response.ok) throw new Error("Time server unavailable");
-
-        const data = await response.json();
-        const onlineTime = new Date(data.utc_datetime).getTime();
-
-        if (!Number.isFinite(onlineTime)) {
-            throw new Error("Invalid online time");
-        }
-
-        syncedTime = onlineTime;
-        syncPerformanceTime = performance.now();
-
-        console.log("Online time synchronised:", new Date(syncedTime).toISOString());
-
-        updateBirthdayCountdown();
-
-    } catch (error) {
-        console.error("Could not synchronise online time:", error);
-
-        // Retry if the internet time service is unavailable.
-        setTimeout(syncOnlineTime, 10000);
-    }
-}
-
-// Calculate current time using the online clock.
-// performance.now() advances the synchronised time
-// without depending on the computer's system clock.
+// Use the computer's current time.
+// The birthdayTarget already specifies Indian Standard Time.
 function getIndependentTime() {
-    if (syncedTime === null) return null;
-
-    return syncedTime + (performance.now() - syncPerformanceTime);
+    return Date.now();
 }
-
 function formatCountdown(number) {
     return String(number).padStart(2, "0");
 }
@@ -204,14 +163,11 @@ function startBirthdayCelebration() {
 if (!Number.isFinite(targetTime)) {
     console.error("Invalid birthdayTarget date.");
 } else {
-    // First obtain independent online time.
-    syncOnlineTime();
+    // Display the countdown immediately.
+    updateBirthdayCountdown();
 
-    // Update countdown every second.
+    // Update every second.
     setInterval(updateBirthdayCountdown, 1000);
-
-    // Re-synchronise periodically.
-    setInterval(syncOnlineTime, 5 * 60 * 1000);
 }
 
 // ================================================
