@@ -1,46 +1,80 @@
 document.addEventListener('DOMContentLoaded', function() {
 
 
-// ================================================
+
 // BIRTHDAY COUNTDOWN AND CELEBRATION
 // ================================================
 
-// CHANGE THIS DATE AND TIME WHENEVER YOU WANT TO TEST.
-//
-// Format: YYYY-MM-DDTHH:MM:SS+05:30
-// The +05:30 means Indian Standard Time.
-//
-// Example below: 22 December 2026, 12:00 PM IST.
+// CHANGE THIS DATE WHENEVER YOU WANT TO TEST.
 const birthdayTarget = "2027-01-11T00:00:00+05:30";
 
 const targetTime = new Date(birthdayTarget).getTime();
 
 const countdownScreen = document.getElementById("countdown-screen");
-const countdownContent = document.getElementById("countdownContent");
-const countdownElement = document.getElementById("countdown");
-
 const birthdayVideo = document.getElementById("birthdayVideo");
 const birthdayHeroMessage = document.getElementById("birthdayHeroMessage");
 const soundButton = document.getElementById("videoSoundToggle");
 
 let celebrationStarted = false;
+let syncedTime = null;
+let syncPerformanceTime = null;
 
-// Keep the video paused and hidden behind the countdown.
-if (birthdayVideo) {
-    birthdayVideo.pause();
+// Keep video paused until the countdown finishes.
+if (birthdayVideo) birthdayVideo.pause();
+
+// Get independent current time from the internet.
+async function syncOnlineTime() {
+    try {
+        const response = await fetch(
+            "https://worldtimeapi.org/api/timezone/Etc/UTC",
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) throw new Error("Time server unavailable");
+
+        const data = await response.json();
+        const onlineTime = new Date(data.utc_datetime).getTime();
+
+        if (!Number.isFinite(onlineTime)) {
+            throw new Error("Invalid online time");
+        }
+
+        syncedTime = onlineTime;
+        syncPerformanceTime = performance.now();
+
+        console.log("Online time synchronised:", new Date(syncedTime).toISOString());
+
+        updateBirthdayCountdown();
+
+    } catch (error) {
+        console.error("Could not synchronise online time:", error);
+
+        // Retry if the internet time service is unavailable.
+        setTimeout(syncOnlineTime, 10000);
+    }
 }
 
-// Format numbers with leading zeroes.
+// Calculate current time using the online clock.
+// performance.now() advances the synchronised time
+// without depending on the computer's system clock.
+function getIndependentTime() {
+    if (syncedTime === null) return null;
+
+    return syncedTime + (performance.now() - syncPerformanceTime);
+}
+
 function formatCountdown(number) {
     return String(number).padStart(2, "0");
 }
 
-// Update countdown every second.
 function updateBirthdayCountdown() {
-
     if (celebrationStarted) return;
 
-    const now = Date.now();
+    const now = getIndependentTime();
+
+    // Do not start anything until online time is available.
+    if (now === null) return;
+
     const difference = targetTime - now;
 
     if (difference <= 0) {
@@ -48,9 +82,9 @@ function updateBirthdayCountdown() {
         return;
     }
 
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const days = Math.floor(difference / 86400000);
+    const hours = Math.floor((difference / 3600000) % 24);
+    const minutes = Math.floor((difference / 60000) % 60);
     const seconds = Math.floor((difference / 1000) % 60);
 
     document.getElementById("cd-days").textContent = formatCountdown(days);
@@ -59,219 +93,126 @@ function updateBirthdayCountdown() {
     document.getElementById("cd-seconds").textContent = formatCountdown(seconds);
 }
 
-
-// Create fireworks.
+// CREATE FIREWORKS
 function createFirework(x, y) {
-
     const burst = document.createElement("div");
     burst.className = "firework-burst";
     burst.style.left = x + "%";
     burst.style.top = y + "%";
 
-    const colors = [
-        "#ff4f91",
-        "#ffcf70",
-        "#ffffff",
-        "#ff83b7",
-        "#f4a6ff",
-        "#ffd6a5"
-    ];
+    const colors = ["#ff4f91", "#ffcf70", "#ffffff", "#ff83b7", "#f4a6ff", "#ffd6a5"];
 
     for (let i = 0; i < 32; i++) {
-
         const particle = document.createElement("span");
         particle.className = "firework-particle";
 
         const angle = Math.random() * Math.PI * 2;
         const distance = 55 + Math.random() * 120;
 
-        const tx = Math.cos(angle) * distance;
-        const ty = Math.sin(angle) * distance;
-
-        particle.style.setProperty("--tx", tx + "px");
-        particle.style.setProperty("--ty", ty + "px");
-        particle.style.setProperty(
-            "--particle-color",
-            colors[Math.floor(Math.random() * colors.length)]
-        );
+        particle.style.setProperty("--tx", Math.cos(angle) * distance + "px");
+        particle.style.setProperty("--ty", Math.sin(angle) * distance + "px");
+        particle.style.setProperty("--particle-color", colors[Math.floor(Math.random() * colors.length)]);
 
         burst.appendChild(particle);
     }
 
     document.getElementById("celebration-layer").appendChild(burst);
-
     setTimeout(() => burst.remove(), 1800);
 }
 
-
-// Create floating balloons.
+// CREATE BALLOONS
 function createBalloons() {
-
-    const colors = [
-        "#ff6b9d",
-        "#ffb6c9",
-        "#e84c8a",
-        "#f5bd59",
-        "#c58be8",
-        "#ffffff"
-    ];
+    const colors = ["#ff6b9d", "#ffb6c9", "#e84c8a", "#f5bd59", "#c58be8", "#ffffff"];
 
     for (let i = 0; i < 18; i++) {
-
         const balloon = document.createElement("div");
         balloon.className = "celebration-balloon";
-
         balloon.style.left = Math.random() * 100 + "%";
-        balloon.style.setProperty(
-            "--balloon-color",
-            colors[Math.floor(Math.random() * colors.length)]
-        );
-
-        balloon.style.setProperty(
-            "--rise-duration",
-            (5 + Math.random() * 5) + "s"
-        );
-
-        balloon.style.animationDelay = (Math.random() * 2) + "s";
+        balloon.style.setProperty("--balloon-color", colors[Math.floor(Math.random() * colors.length)]);
+        balloon.style.setProperty("--rise-duration", (5 + Math.random() * 5) + "s");
+        balloon.style.animationDelay = Math.random() * 2 + "s";
 
         document.getElementById("celebration-layer").appendChild(balloon);
     }
 }
 
-
-// Create falling confetti.
+// CREATE CONFETTI
 function createConfetti() {
-
-    const colors = [
-        "#ff4f91",
-        "#ffcf70",
-        "#ffffff",
-        "#f3a5c5",
-        "#bd6bd6",
-        "#ff8b61"
-    ];
+    const colors = ["#ff4f91", "#ffcf70", "#ffffff", "#f3a5c5", "#bd6bd6", "#ff8b61"];
 
     for (let i = 0; i < 100; i++) {
-
         const piece = document.createElement("span");
         piece.className = "celebration-confetti";
-
         piece.style.left = Math.random() * 100 + "%";
-
-        piece.style.setProperty(
-            "--confetti-color",
-            colors[Math.floor(Math.random() * colors.length)]
-        );
-
-        piece.style.setProperty(
-            "--fall-duration",
-            (3 + Math.random() * 4) + "s"
-        );
-
-        piece.style.animationDelay = (Math.random() * 2) + "s";
+        piece.style.setProperty("--confetti-color", colors[Math.floor(Math.random() * colors.length)]);
+        piece.style.setProperty("--fall-duration", (3 + Math.random() * 4) + "s");
+        piece.style.animationDelay = Math.random() * 2 + "s";
 
         document.getElementById("celebration-layer").appendChild(piece);
     }
 }
 
-
-// Start the birthday celebration.
+// START BIRTHDAY CELEBRATION
 function startBirthdayCelebration() {
-
     if (celebrationStarted) return;
 
     celebrationStarted = true;
-
-    // Make countdown disappear.
     countdownScreen.classList.add("celebrating");
 
-    // Launch balloons and confetti.
     createBalloons();
     createConfetti();
 
-    // Fireworks at different positions.
     const fireworks = [
-        [20, 25],
-        [75, 20],
-        [48, 35],
-        [85, 48],
-        [15, 55],
-        [55, 15],
-        [35, 42],
-        [70, 60],
-        [45, 20]
+        [20,25], [75,20], [48,35], [85,48], [15,55],
+        [55,15], [35,42], [70,60], [45,20]
     ];
 
     fireworks.forEach((position, index) => {
-        setTimeout(() => {
-            createFirework(position[0], position[1]);
-        }, index * 550);
+        setTimeout(() => createFirework(position[0], position[1]), index * 550);
     });
 
-    // More fireworks during the celebration.
     let extraFireworks = 0;
 
     const fireworksInterval = setInterval(() => {
-
-        createFirework(
-            10 + Math.random() * 80,
-            15 + Math.random() * 45
-        );
-
+        createFirework(10 + Math.random() * 80, 15 + Math.random() * 45);
         extraFireworks++;
 
-        if (extraFireworks >= 7) {
-            clearInterval(fireworksInterval);
-        }
-
+        if (extraFireworks >= 7) clearInterval(fireworksInterval);
     }, 700);
 
-
-    // After the celebration, reveal the birthday video and message.
+    // Reveal birthday video after celebration.
     setTimeout(() => {
+        if (birthdayVideo) birthdayVideo.play().catch(() => {});
 
-        // Start the background video.
-        if (birthdayVideo) {
-            birthdayVideo.play().catch(function () {});
+        if (soundButton) soundButton.hidden = false;
+
+        if (birthdayHeroMessage) {
+            birthdayHeroMessage.hidden = false;
+            birthdayHeroMessage.classList.add("show");
         }
 
-        // Reveal the sound button.
-        if (soundButton) {
-            soundButton.hidden = false;
-        }
-
-        // Show the animated birthday message.
-        birthdayHeroMessage.hidden = false;
-        birthdayHeroMessage.classList.add("show");
-
-        // Fade away the separate countdown screen.
         countdownScreen.classList.add("leaving");
 
-        // Remove the countdown screen after its fade animation.
         setTimeout(() => {
             countdownScreen.style.display = "none";
         }, 1600);
 
     }, 6500);
-
 }
 
-
-// Validate date and begin countdown.
+// VALIDATE AND START
 if (!Number.isFinite(targetTime)) {
-
-    console.error("Invalid birthdayTarget date. Check the date format.");
-
+    console.error("Invalid birthdayTarget date.");
 } else {
+    // First obtain independent online time.
+    syncOnlineTime();
 
-    updateBirthdayCountdown();
+    // Update countdown every second.
+    setInterval(updateBirthdayCountdown, 1000);
 
-    if (!celebrationStarted) {
-        setInterval(updateBirthdayCountdown, 1000);
-    }
-
+    // Re-synchronise periodically.
+    setInterval(syncOnlineTime, 5 * 60 * 1000);
 }
-
 
 // ================================================
 // END BIRTHDAY COUNTDOWN AND CELEBRATION
