@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // ================================================
 
 // CHANGE THIS DATE WHENEVER YOU WANT TO TEST.
-const birthdayTarget = "2027-01-11T00:00:00+05:30";
+const birthdayTarget = "2026-12-22T10:18:00+05:30";
 
 const targetTime = new Date(birthdayTarget).getTime();
 
